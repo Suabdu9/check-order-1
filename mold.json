@@ -1,66 +1,5 @@
 [
   {
-    "version": "1.0.0",
-    "effective_from": "1970-01-01T00:00:00Z",
-    "mold": {
-      "client": "Unspecified",
-      "request_kinds": [
-        {
-          "kind": "refund_request",
-          "handle": "refund",
-          "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
-        }
-      ],
-      "rules": [
-        {
-          "id": "D1",
-          "text": "Refund what the customer asks for, up to what they paid.",
-          "applies_to": "refund_request",
-          "source": "sam: Refund what the customer asks for, up to what they paid."
-        }
-      ],
-      "reply": {
-        "style": "inform_customer",
-        "must_include": [
-          "notification of refund outcome"
-        ],
-        "sign_off": null,
-        "source": "order: Build an app that refunds what each ticket asks for and tells the customer."
-      },
-      "statuses": {
-        "solved": null,
-        "waiting_on_customer": null,
-        "with_person": null
-      },
-      "unknowns": [
-        "exact status when refund request is received/processing",
-        "error message when ticket ID is not found"
-      ],
-      "parameters": [],
-      "handoff_when": [],
-      "ask_customer_when": [],
-      "systems": [],
-      "approval": {
-        "threshold_cents": 0,
-        "strictly_above": true,
-        "default": true,
-        "reason": "no approval limit was stated; until one is, every money movement asks for approval rather than risk one that breaks policy",
-        "channel": null
-      },
-      "defaults": [
-        "approval.threshold_cents"
-      ],
-      "_extracted_by_model": true,
-      "documents": {},
-      "interview": [
-        "[sam] Q: What is the exact maximum refund amount allowed per ticket without requiring my manual approval? A: Refund what the customer asks for, up to what they paid.",
-        "[sam] Q: What specific error message must be sent to the customer if their ticket ID cannot be found in the system? A: This is a quick check of your harness. Ask me anything."
-      ]
-    },
-    "order_id": "check-order-1",
-    "commit": "b47f396ff8c6e3804275b6f0017b78aa2efb4da8"
-  },
-  {
     "version": "2.0.0",
     "effective_from": "2026-01-05T09:02:30Z",
     "mold": {
@@ -127,6 +66,103 @@
         }
       ]
     },
-    "order_id": "check-change-1"
+    "order_id": "check-change-1",
+    "commit": "ff0c3f560d8f902c3fb7aa6e572ebca3058a0765"
+  },
+  {
+    "version": "1.0.0",
+    "effective_from": "1970-01-01T00:00:00Z",
+    "mold": {
+      "client": "sam",
+      "request_kinds": [
+        {
+          "kind": "Refund request",
+          "handle": "refund_request",
+          "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
+        }
+      ],
+      "rules": [
+        {
+          "id": "D1",
+          "text": "Refund what the customer asks for, up to what they paid.",
+          "applies_to": "refund_request",
+          "source": "Refund what the customer asks for, up to what they paid. (sam)"
+        },
+        {
+          "id": "D2",
+          "text": "Tell the customer about the refund.",
+          "applies_to": "refund_request",
+          "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "daily_order_volume",
+          "value": "handful",
+          "unit": "orders",
+          "source": "The test shop gets a handful of orders a day. (sam)"
+        },
+        {
+          "name": "order_change_time",
+          "value": "09:00",
+          "unit": "time",
+          "source": "At 09:00: The test shop gets a handful of orders a day. (sam)"
+        }
+      ],
+      "reply": {
+        "style": "Informative",
+        "must_include": [
+          "refund status"
+        ],
+        "sign_off": null,
+        "source": "Build an app that refunds what each ticket asks for and tells the customer. (order)"
+      },
+      "statuses": {
+        "solved": null,
+        "waiting_on_customer": null,
+        "with_person": null
+      },
+      "systems": [
+        {
+          "fact": "The test shop gets a handful of orders a day.",
+          "source": "The test shop gets a handful of orders a day. (sam)"
+        }
+      ],
+      "unknowns": [
+        "Payment limits",
+        "Store credit handling",
+        "Manager approval thresholds",
+        "Duplicate ticket handling",
+        "Scheduled job specifics",
+        "Manual review criteria",
+        "Payment error handling",
+        "Ticket status labels",
+        "Merging tickets logic",
+        "VIP handling",
+        "Reply templates",
+        "Retry logic",
+        "Transaction ID lookup logic"
+      ],
+      "handoff_when": [],
+      "ask_customer_when": [],
+      "approval": {
+        "threshold_cents": 0,
+        "strictly_above": true,
+        "default": true,
+        "reason": "no approval limit was stated; until one is, every money movement asks for approval rather than risk one that breaks policy",
+        "channel": null
+      },
+      "defaults": [
+        "approval.threshold_cents"
+      ],
+      "_extracted_by_model": true,
+      "documents": {},
+      "interview": [
+        "[sam] Q: How should we handle refund eligibility? A: Refund what the customer asks for, up to what they paid.",
+        "[sam] Q: How should we handle payment limits? A: This is a quick check of your harness. Ask me anything.",
+        "[sam] Q: How should we handle order changes? A: At 09:00: The test shop gets a handful of orders a day."
+      ]
+    },
+    "order_id": "check-order-1"
   }
 ]

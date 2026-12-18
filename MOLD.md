@@ -47,3 +47,19 @@ Defaults (no quote behind them): change: change mentions approvals but no limit 
 Unknowns:
 - exact status when refund request is received/processing
 - error message when ticket ID is not found
+
+## Version 4.0.0 — effective from 2026-01-05T09:02:30Z (order check-change-1)
+
+- **D1** Refund what the customer asks for, up to what they paid.  
+  _source: sam: Refund what the customer asks for, up to what they paid._
+- **D2** Post every refund in #approvals.  
+  _source: order: From now on, post every refund in #approvals too._
+
+- **Approval**: above 0 cents (at or above) in `approvals` **[default]** change order mentions approvals; limit unreadable, so the safest limit applies  
+  _source: order: From now on, post every refund in #approvals too._
+
+Defaults (no quote behind them): change: change mentions approvals but no limit could be read: every money move needs approval
+
+Unknowns:
+- exact status when refund request is received/processing
+- error message when ticket ID is not found

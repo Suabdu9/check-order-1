@@ -18,3 +18,24 @@ Unknowns:
 - Data point for customer verification if email is missing
 - Specific reply template or sign-off text
 - Specific status names for ticket updates
+
+## Version 2.0.0 — effective from 2026-01-05T09:02:30Z (order check-change-1)
+
+- **D1** Refund what the customer asks for, up to what they paid.  
+  _source: Refund what the customer asks for, up to what they paid. (sam)_
+- **D2** Tell the customer about the refund.  
+  _source: Build an app that refunds what each ticket asks for and tells the customer. (order)_
+- **D3** Post every refund in #approvals.  
+  _source: From now on, post every refund in #approvals too. (order)_
+
+- **Approval**: above 0 cents (strictly above) in `approvals` **[default]** change order mentions approvals; limit unreadable, so the safest limit applies  
+  _source: From now on, post every refund in #approvals too. (order)_
+
+Defaults (no quote behind them): change: change mentions approvals but no limit could be read: every money move needs approval
+
+Unknowns:
+- Specific dollar threshold for personal sign-off
+- Product SKUs excluded from automated refund policy
+- Data point for customer verification if email is missing
+- Specific reply template or sign-off text
+- Specific status names for ticket updates
